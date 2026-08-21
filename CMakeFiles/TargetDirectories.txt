@@ -1,0 +1,3 @@
+/home/dyao0/slipstream/CMakeFiles/slipstream.dir
+/home/dyao0/slipstream/CMakeFiles/edit_cache.dir
+/home/dyao0/slipstream/CMakeFiles/rebuild_cache.dir

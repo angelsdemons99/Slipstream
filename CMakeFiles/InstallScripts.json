@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/dyao0/slipstream/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
