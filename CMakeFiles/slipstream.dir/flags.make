@@ -4,7 +4,7 @@
 # compile CXX with /ucrt64/bin/c++.exe
 CXX_DEFINES = 
 
-CXX_INCLUDES = 
+CXX_INCLUDES = -I/home/dyao0/slipstream/include
 
 CXX_FLAGS = -std=c++23 -Wall -Wextra -Wpedantic
 

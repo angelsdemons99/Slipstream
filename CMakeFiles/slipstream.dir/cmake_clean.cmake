@@ -1,6 +1,8 @@
 file(REMOVE_RECURSE
   "CMakeFiles/slipstream.dir/src/main.cpp.o"
   "CMakeFiles/slipstream.dir/src/main.cpp.o.d"
+  "CMakeFiles/slipstream.dir/src/protocol.cpp.o"
+  "CMakeFiles/slipstream.dir/src/protocol.cpp.o.d"
   "libslipstream.dll.a"
   "slipstream.exe"
   "slipstream.pdb"

@@ -3,6 +3,7 @@
 
 CMakeFiles/slipstream.dir/src/main.cpp.o
  /home/dyao0/slipstream/src/main.cpp
+ /home/dyao0/slipstream/C:/msys64/home/dyao0/slipstream/include/protocol.hpp
  /home/dyao0/slipstream/C:/msys64/home/dyao0/slipstream/src/main.cpp
  /home/dyao0/slipstream/C:/msys64/ucrt64/include/_mingw.h
  /home/dyao0/slipstream/C:/msys64/ucrt64/include/_mingw_locale.h
@@ -79,6 +80,7 @@ CMakeFiles/slipstream.dir/src/main.cpp.o
  /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/stdexcept_throwfwd.h
  /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/stl_algo.h
  /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/stl_algobase.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/stl_bvector.h
  /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/stl_construct.h
  /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/stl_function.h
  /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/stl_heap.h
@@ -87,6 +89,8 @@ CMakeFiles/slipstream.dir/src/main.cpp.o
  /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/stl_iterator_base_types.h
  /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/stl_pair.h
  /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/stl_tempbuf.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/stl_uninitialized.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/stl_vector.h
  /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/streambuf.tcc
  /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/streambuf_iterator.h
  /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/string_view.tcc
@@ -97,6 +101,7 @@ CMakeFiles/slipstream.dir/src/main.cpp.o
  /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/uses_allocator.h
  /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/uses_allocator_args.h
  /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/utility.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/vector.tcc
  /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/version.h
  /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/cctype
  /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/cerrno
@@ -144,6 +149,208 @@ CMakeFiles/slipstream.dir/src/main.cpp.o
  /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/tuple
  /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/type_traits
  /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/typeinfo
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/vector
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/x86_64-w64-mingw32/bits/atomic_word.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/x86_64-w64-mingw32/bits/c++allocator.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/x86_64-w64-mingw32/bits/c++config.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/x86_64-w64-mingw32/bits/c++locale.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/x86_64-w64-mingw32/bits/cpu_defines.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/x86_64-w64-mingw32/bits/ctype_base.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/x86_64-w64-mingw32/bits/ctype_inline.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/x86_64-w64-mingw32/bits/error_constants.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/x86_64-w64-mingw32/bits/gthr-default.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/x86_64-w64-mingw32/bits/gthr.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/x86_64-w64-mingw32/bits/messages_members.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/x86_64-w64-mingw32/bits/os_defines.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/x86_64-w64-mingw32/bits/time_members.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/corecrt.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/corecrt_startup.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/corecrt_stdio_config.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/corecrt_wconio.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/corecrt_wctype.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/corecrt_wstdlib.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/corecrt_wstring.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/crtdefs.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/ctype.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/errno.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/limits.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/locale.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/malloc.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/process.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/pthread.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/pthread_compat.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/pthread_signal.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/pthread_time.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/pthread_unistd.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/sched.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/sec_api/stdio_s.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/sec_api/stdlib_s.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/sec_api/sys/timeb_s.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/sec_api/wchar_s.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/sec_api/wconio_s.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/signal.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/stddef.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/stdint.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/stdio.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/stdlib.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/swprintf.inl
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/sys/timeb.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/sys/types.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/time.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/vadefs.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/wchar.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/wctype.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/16.2.0/include/limits.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/16.2.0/include/mm_malloc.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/16.2.0/include/stddef.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/16.2.0/include/stdint.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/lib/gcc/x86_64-w64-mingw32/16.2.0/include/syslimits.h
+
+CMakeFiles/slipstream.dir/src/protocol.cpp.o
+ /home/dyao0/slipstream/src/protocol.cpp
+ /home/dyao0/slipstream/C:/msys64/home/dyao0/slipstream/include/protocol.hpp
+ /home/dyao0/slipstream/C:/msys64/home/dyao0/slipstream/src/protocol.cpp
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/_mingw.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/_mingw_locale.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/_mingw_mac.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/_mingw_off_t.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/_mingw_secapi.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/_mingw_stat64.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/_timeval.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/array
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/backward/binders.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bit
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/algorithmfwd.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/alloc_traits.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/allocator.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/basic_ios.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/basic_ios.tcc
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/basic_string.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/basic_string.tcc
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/char_traits.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/charconv.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/codecvt.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/concept_check.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/cpp_type_traits.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/cxxabi_forced.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/cxxabi_init_exception.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/enable_special_members.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/erase_if.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/exception.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/exception_defines.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/exception_ptr.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/formatfwd.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/functexcept.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/functional_hash.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/hash_bytes.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/invoke.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/ios_base.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/istream.tcc
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/iterator_concepts.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/locale_classes.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/locale_classes.tcc
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/locale_conv.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/locale_facets.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/locale_facets.tcc
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/locale_facets_nonio.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/locale_facets_nonio.tcc
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/localefwd.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/max_size_type.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/memory_resource.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/memoryfwd.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/monostate.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/move.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/nested_exception.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/new_allocator.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/new_except.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/new_throw.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/ostream.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/ostream.tcc
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/ostream_insert.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/ostream_print.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/postypes.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/predefined_ops.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/ptr_traits.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/range_access.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/ranges_algobase.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/ranges_base.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/ranges_cmp.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/ranges_util.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/requires_hosted.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/std_abs.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/stdexcept_except.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/stdexcept_throw.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/stdexcept_throwfwd.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/stl_algo.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/stl_algobase.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/stl_bvector.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/stl_construct.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/stl_function.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/stl_heap.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/stl_iterator.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/stl_iterator_base_funcs.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/stl_iterator_base_types.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/stl_pair.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/stl_tempbuf.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/stl_uninitialized.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/stl_vector.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/streambuf.tcc
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/streambuf_iterator.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/string_view.tcc
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/stringfwd.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/unicode-data.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/unicode.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/uniform_int_dist.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/uses_allocator.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/uses_allocator_args.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/utility.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/vector.tcc
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/bits/version.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/cctype
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/cerrno
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/charconv
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/clocale
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/compare
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/concepts
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/cstddef
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/cstdint
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/cstdio
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/cstdlib
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/ctime
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/cwchar
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/cwctype
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/debug/assertions.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/debug/debug.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/exception
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/ext/alloc_traits.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/ext/atomicity.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/ext/numeric_traits.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/ext/string_conversions.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/ext/type_traits.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/format
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/initializer_list
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/ios
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/iosfwd
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/iostream
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/istream
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/limits
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/locale
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/new
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/numbers
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/optional
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/ostream
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/pstl/pstl_config.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/span
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/stdexcept
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/stdlib.h
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/streambuf
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/string
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/string_view
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/system_error
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/tuple
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/type_traits
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/typeinfo
+ /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/vector
  /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/x86_64-w64-mingw32/bits/atomic_word.h
  /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/x86_64-w64-mingw32/bits/c++allocator.h
  /home/dyao0/slipstream/C:/msys64/ucrt64/include/c++/16.2.0/x86_64-w64-mingw32/bits/c++config.h

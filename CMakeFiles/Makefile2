@@ -85,12 +85,12 @@ clean: CMakeFiles/slipstream.dir/clean
 CMakeFiles/slipstream.dir/all:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/slipstream.dir/build.make CMakeFiles/slipstream.dir/depend
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/slipstream.dir/build.make CMakeFiles/slipstream.dir/build
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/dyao0/slipstream/CMakeFiles --progress-num=1,2 "Built target slipstream"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/dyao0/slipstream/CMakeFiles --progress-num=1,2,3 "Built target slipstream"
 .PHONY : CMakeFiles/slipstream.dir/all
 
 # Build rule for subdir invocation for target.
 CMakeFiles/slipstream.dir/rule: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/dyao0/slipstream/CMakeFiles 2
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/dyao0/slipstream/CMakeFiles 3
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 CMakeFiles/slipstream.dir/all
 	$(CMAKE_COMMAND) -E cmake_progress_start /home/dyao0/slipstream/CMakeFiles 0
 .PHONY : CMakeFiles/slipstream.dir/rule
@@ -102,7 +102,7 @@ slipstream: CMakeFiles/slipstream.dir/rule
 # codegen rule for target.
 CMakeFiles/slipstream.dir/codegen:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/slipstream.dir/build.make CMakeFiles/slipstream.dir/codegen
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/dyao0/slipstream/CMakeFiles --progress-num=1,2 "Finished codegen for target slipstream"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --progress-dir=/home/dyao0/slipstream/CMakeFiles --progress-num=1,2,3 "Finished codegen for target slipstream"
 .PHONY : CMakeFiles/slipstream.dir/codegen
 
 # clean rule for target.

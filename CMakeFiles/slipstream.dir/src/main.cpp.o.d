@@ -186,4 +186,10 @@ CMakeFiles/slipstream.dir/src/main.cpp.o: \
  C:/msys64/ucrt64/include/c++/16.2.0/iomanip \
  C:/msys64/ucrt64/include/c++/16.2.0/bits/quoted_string.h \
  C:/msys64/ucrt64/include/c++/16.2.0/sstream \
- C:/msys64/ucrt64/include/c++/16.2.0/bits/sstream.tcc
+ C:/msys64/ucrt64/include/c++/16.2.0/bits/sstream.tcc \
+ C:/msys64/home/dyao0/slipstream/include/protocol.hpp \
+ C:/msys64/ucrt64/include/c++/16.2.0/vector \
+ C:/msys64/ucrt64/include/c++/16.2.0/bits/stl_uninitialized.h \
+ C:/msys64/ucrt64/include/c++/16.2.0/bits/stl_vector.h \
+ C:/msys64/ucrt64/include/c++/16.2.0/bits/stl_bvector.h \
+ C:/msys64/ucrt64/include/c++/16.2.0/bits/vector.tcc

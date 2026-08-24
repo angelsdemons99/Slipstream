@@ -9,6 +9,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/home/dyao0/slipstream/src/main.cpp" "CMakeFiles/slipstream.dir/src/main.cpp.o" "gcc" "CMakeFiles/slipstream.dir/src/main.cpp.o.d"
+  "/home/dyao0/slipstream/src/protocol.cpp" "CMakeFiles/slipstream.dir/src/protocol.cpp.o" "gcc" "CMakeFiles/slipstream.dir/src/protocol.cpp.o.d"
   )
 
 # Targets to which this target links which contain Fortran sources.
