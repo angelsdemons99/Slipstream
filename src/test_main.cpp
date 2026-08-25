@@ -3,6 +3,9 @@
 #include "../include/oe_replay.hpp"
 #include "../include/md_session.hpp"
 #include "../include/oe_session.hpp"
+#include "../include/rolling_vwap.hpp"
+#include "../include/server_control.hpp"
+#include "../include/slipstream_engine.hpp"
 #include "../include/tcp_frame_session.hpp"
 #include "../include/socket.hpp"
 
@@ -399,6 +402,56 @@ bool test_winsock_loopback_with_parser()
   return true;
 }
 
+bool test_rolling_vwap()
+{
+  RollingVwap vwap(30'000'000'000ULL);
+  vwap.add_print(1'000'000'000ULL, 10'000, 10);
+  vwap.add_print(2'000'000'000ULL, 20'000, 10);
+
+  const auto px = vwap.vwap_px();
+  if (!px || *px != 15'000 || vwap.total_qty() != 20)
+  {
+    std::cout << "RollingVwap FAIL\n";
+    return false;
+  }
+
+  vwap.evict_through(32'000'000'001ULL);
+  if (vwap.vwap_px() || vwap.total_qty() != 0)
+  {
+    std::cout << "RollingVwap eviction FAIL\n";
+    return false;
+  }
+
+  std::cout << "RollingVwap PASS\n";
+  return true;
+}
+
+bool test_engine_warmup_rejects()
+{
+  SlipstreamConfig config{};
+  config.symbol = "SYNTH1";
+  config.vwap_window_ms = 30'000;
+  SlipstreamEngine engine(config);
+
+  Trade trade{};
+  std::memcpy(trade.symbol, "SYNTH1", 6);
+  trade.ts_ns = 1'725'000'060'000'000'000ULL;
+  trade.qty = 10;
+  trade.px = 1'012'500;
+  trade.aggressor = 'B';
+  trade.id = 1;
+
+  const NewOrder order = engine.evaluate_firm_trade(trade);
+  if (order.status != 'R')
+  {
+    std::cout << "Engine warmup reject FAIL\n";
+    return false;
+  }
+
+  std::cout << "Engine warmup reject PASS\n";
+  return true;
+}
+
 bool test_md_listener_connection()
 {
   SocketInit init;
@@ -410,6 +463,12 @@ bool test_md_listener_connection()
 
   constexpr std::uint16_t kTestPort = 15201;
   MdServerStats stats{};
+
+  SlipstreamConfig config{};
+  config.symbol = "SYNTH1";
+  SlipstreamEngine engine(config);
+  ServerControl control;
+  SessionBroadcaster broadcaster;
 
   std::thread server_thread([&]() {
     TcpListener listener;
@@ -425,7 +484,7 @@ bool test_md_listener_connection()
     }
 
     TcpFrameSession session(std::move(*client));
-    stats = serve_md_session(session, std::nullopt);
+    stats = serve_md_session(session, engine, control, broadcaster);
   });
 
   std::this_thread::sleep_for(std::chrono::milliseconds(100));
@@ -434,7 +493,8 @@ bool test_md_listener_connection()
   options.host = "127.0.0.1";
   options.port = kTestPort;
   options.csv_path = "QandT.csv";
-  options.max_quotes = 3;
+  options.symbol_filter = "SYNTH1";
+  options.max_events = 5;
 
   if (run_md_replay(options) != 0)
   {
@@ -445,9 +505,10 @@ bool test_md_listener_connection()
 
   server_thread.join();
 
-  if (stats.quotes_received != 3)
+  if (stats.quotes_received + stats.trades_received != 5)
   {
-    std::cout << "MD listener connection FAIL: expected 3 quotes, got " << stats.quotes_received << '\n';
+    std::cout << "MD listener connection FAIL: expected 5 events, got quotes="
+              << stats.quotes_received << " trades=" << stats.trades_received << '\n';
     return false;
   }
 
@@ -467,6 +528,12 @@ bool test_oe_listener_connection()
   constexpr std::uint16_t kTestPort = 15202;
   OeServerStats stats{};
 
+  SlipstreamConfig config{};
+  config.symbol = "SYNTH1";
+  SlipstreamEngine engine(config);
+  ServerControl control;
+  SessionBroadcaster broadcaster;
+
   std::thread server_thread([&]() {
     TcpListener listener;
     if (!listener.bind_and_listen("127.0.0.1", kTestPort))
@@ -481,7 +548,7 @@ bool test_oe_listener_connection()
     }
 
     TcpFrameSession session(std::move(*client));
-    stats = serve_oe_session(session, std::nullopt);
+    stats = serve_oe_session(session, engine, control, broadcaster);
   });
 
   std::this_thread::sleep_for(std::chrono::milliseconds(100));
@@ -490,6 +557,7 @@ bool test_oe_listener_connection()
   options.host = "127.0.0.1";
   options.port = kTestPort;
   options.csv_path = "QandT.csv";
+  options.symbol_filter = "SYNTH1";
   options.max_trades = 3;
 
   OeReplayStats replay_stats{};
@@ -561,6 +629,8 @@ int main()
   ok = test_frame_parser_multiple_frames() && ok;
   ok = test_frame_parser_invalid_body_length() && ok;
   ok = test_frame_parser_truncated_frame() && ok;
+  ok = test_rolling_vwap() && ok;
+  ok = test_engine_warmup_rejects() && ok;
   ok = test_winsock_loopback_with_parser() && ok;
   ok = test_md_listener_connection() && ok;
   ok = test_oe_listener_connection() && ok;

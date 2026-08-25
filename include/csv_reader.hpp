@@ -23,6 +23,18 @@ struct CsvTradeRow {
   char aggressor;
 };
 
+enum class CsvMdEventType {
+  Quote,
+  Trade,
+};
+
+struct CsvMdEvent {
+  std::uint64_t ms_since_midnight;
+  CsvMdEventType type;
+  CsvQuoteRow quote{};
+  CsvTradeRow trade{};
+};
+
 std::optional<std::int64_t> decimal_to_fixed(std::string_view decimal);
 
 std::optional<std::uint64_t> parse_time_of_day_ms(std::string_view timestamp);
@@ -32,6 +44,10 @@ std::vector<CsvQuoteRow> load_quotes_from_csv(
   const std::optional<std::string>& symbol_filter = std::nullopt);
 
 std::vector<CsvTradeRow> load_trades_from_csv(
+  const std::string& path,
+  const std::optional<std::string>& symbol_filter = std::nullopt);
+
+std::vector<CsvMdEvent> load_md_events_from_csv(
   const std::string& path,
   const std::optional<std::string>& symbol_filter = std::nullopt);
 

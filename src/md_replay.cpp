@@ -30,10 +30,10 @@ bool send_all(TcpSocket& socket, const std::uint8_t* data, const std::size_t siz
 
 int run_md_replay(const MdClientOptions& options)
 {
-  const auto quotes = load_quotes_from_csv(options.csv_path, options.symbol_filter);
-  if (quotes.empty())
+  const auto events = load_md_events_from_csv(options.csv_path, options.symbol_filter);
+  if (events.empty())
   {
-    std::cerr << "No quote rows loaded from " << options.csv_path << '\n';
+    std::cerr << "No MD events loaded from " << options.csv_path << '\n';
     return 1;
   }
 
@@ -44,32 +44,54 @@ int run_md_replay(const MdClientOptions& options)
     return 1;
   }
 
-  std::cout << "MD client connected. Replaying " << quotes.size() << " quotes.\n";
+  std::size_t quote_count = 0;
+  std::size_t trade_count = 0;
+  for (const CsvMdEvent& event : events)
+  {
+    if (event.type == CsvMdEventType::Quote)
+    {
+      ++quote_count;
+    }
+    else
+    {
+      ++trade_count;
+    }
+  }
+
+  std::cout << "MD client connected. Replaying " << events.size() << " events ("
+            << quote_count << " quotes, " << trade_count << " market trades).\n";
 
   const auto start = std::chrono::steady_clock::now();
-  const std::uint64_t first_ms = quotes.front().ms_since_midnight;
+  const std::uint64_t first_ms = events.front().ms_since_midnight;
 
   std::size_t sent = 0;
-  for (const CsvQuoteRow& row : quotes)
+  std::int64_t next_trade_id = 1;
+  for (const CsvMdEvent& event : events)
   {
-    if (options.max_quotes && sent >= *options.max_quotes)
+    if (options.max_events && sent >= *options.max_events)
     {
       break;
     }
 
-    const auto deadline = start + std::chrono::milliseconds(row.ms_since_midnight - first_ms);
+    const auto deadline = start + std::chrono::milliseconds(event.ms_since_midnight - first_ms);
     std::this_thread::sleep_until(deadline);
 
-    const Quote quote = csv_row_to_quote(row, kReplayBaseTsNs);
-    const Frame frame{
-      {kQuoteBodySize, kMsgQuote, 1},
-      encode_quote(quote),
-    };
+    Frame frame{};
+    if (event.type == CsvMdEventType::Quote)
+    {
+      const Quote quote = csv_row_to_quote(event.quote, kReplayBaseTsNs);
+      frame = Frame{{kQuoteBodySize, kMsgQuote, 1}, encode_quote(quote)};
+    }
+    else
+    {
+      const Trade trade = csv_row_to_trade(event.trade, kReplayBaseTsNs, next_trade_id++);
+      frame = Frame{{kTradeBodySize, kMsgTrade, 1}, encode_trade(trade)};
+    }
 
     const auto encoded = encode_frame(frame);
     if (!encoded || !send_all(*socket, encoded->data(), encoded->size()))
     {
-      std::cerr << "Failed to send quote frame.\n";
+      std::cerr << "Failed to send MD frame.\n";
       return 1;
     }
 
@@ -77,6 +99,6 @@ int run_md_replay(const MdClientOptions& options)
   }
 
   socket->close();
-  std::cout << "MD client finished replay. Sent " << sent << " quotes.\n";
+  std::cout << "MD client finished replay. Sent " << sent << " events.\n";
   return 0;
 }

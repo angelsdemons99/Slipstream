@@ -3,6 +3,7 @@
 #include <charconv>
 #include <cstring>
 #include <fstream>
+#include <algorithm>
 #include <sstream>
 #include <string>
 #include <vector>
@@ -253,6 +254,41 @@ std::vector<CsvTradeRow> load_trades_from_csv(
   }
 
   return trades;
+}
+
+std::vector<CsvMdEvent> load_md_events_from_csv(
+  const std::string& path,
+  const std::optional<std::string>& symbol_filter)
+{
+  const auto quotes = load_quotes_from_csv(path, symbol_filter);
+  const auto trades = load_trades_from_csv(path, symbol_filter);
+
+  std::vector<CsvMdEvent> events;
+  events.reserve(quotes.size() + trades.size());
+
+  for (const CsvQuoteRow& row : quotes)
+  {
+    CsvMdEvent event{};
+    event.ms_since_midnight = row.ms_since_midnight;
+    event.type = CsvMdEventType::Quote;
+    event.quote = row;
+    events.push_back(event);
+  }
+
+  for (const CsvTradeRow& row : trades)
+  {
+    CsvMdEvent event{};
+    event.ms_since_midnight = row.ms_since_midnight;
+    event.type = CsvMdEventType::Trade;
+    event.trade = row;
+    events.push_back(event);
+  }
+
+  std::sort(events.begin(), events.end(), [](const CsvMdEvent& a, const CsvMdEvent& b) {
+    return a.ms_since_midnight < b.ms_since_midnight;
+  });
+
+  return events;
 }
 
 Trade csv_row_to_trade(const CsvTradeRow& row, const std::uint64_t base_ts_ns, const std::int64_t trade_id)

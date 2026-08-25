@@ -12,10 +12,20 @@ set(SLIPSTREAM_COMMON_SOURCES
   src/socket.cpp
 )
 
+set(SLIPSTREAM_ENGINE_SOURCES
+  src/fixed_point.cpp
+  src/l1_book.cpp
+  src/rolling_vwap.cpp
+  src/latency_tracker.cpp
+  src/slipstream_engine.cpp
+  src/server_control.cpp
+)
+
 add_executable(slipstream
   src/slipstream_main.cpp
   src/md_session.cpp
   src/oe_session.cpp
+  ${SLIPSTREAM_ENGINE_SOURCES}
   ${SLIPSTREAM_COMMON_SOURCES}
 )
 
@@ -26,6 +36,7 @@ add_executable(slipstream_tests
   src/md_replay.cpp
   src/oe_replay.cpp
   src/csv_reader.cpp
+  ${SLIPSTREAM_ENGINE_SOURCES}
   ${SLIPSTREAM_COMMON_SOURCES}
 )
 

@@ -1,10 +1,10 @@
 #pragma once
 
+#include "server_control.hpp"
+#include "slipstream_engine.hpp"
 #include "tcp_frame_session.hpp"
 
 #include <cstddef>
-#include <optional>
-#include <string>
 
 struct MdServerStats {
   std::size_t quotes_received = 0;
@@ -15,4 +15,8 @@ struct MdServerStats {
   std::size_t symbol_mismatches = 0;
 };
 
-MdServerStats serve_md_session(TcpFrameSession& session, const std::optional<std::string>& symbol_filter);
+MdServerStats serve_md_session(
+  TcpFrameSession& session,
+  SlipstreamEngine& engine,
+  ServerControl& control,
+  SessionBroadcaster& broadcaster);

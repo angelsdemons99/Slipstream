@@ -9,7 +9,7 @@ struct MdClientOptions {
   std::string host = "127.0.0.1";
   std::uint16_t port = 14200;
   std::optional<std::string> symbol_filter;
-  std::optional<std::size_t> max_quotes;
+  std::optional<std::size_t> max_events;
 };
 
 int run_md_replay(const MdClientOptions& options);

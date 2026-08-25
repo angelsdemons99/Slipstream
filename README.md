@@ -1,14 +1,14 @@
 # Slipstream
 
-A single-instrument **execution backtesting engine** in C++ (GetCracked GC-DEV-04). Slipstream replays historical market data from `QandT.csv`, maintains a binary GCMD/1 + GCOE/1 wire protocol, and will eventually validate firm trades against a rolling VWAP benchmark.
+A single-instrument **execution backtesting engine** in C++ (GetCracked GC-DEV-04). Slipstream replays historical market data from `QandT.csv`, maintains a binary GCMD/1 + GCOE/1 wire protocol, and validates firm trades against a rolling VWAP benchmark with risk controls.
 
 ## What it does
 
 Slipstream simulates a trading firm's **execution layer**:
 
-- **MD client** replays **quotes** (what the market offered)
-- **OE client** replays **trades** (what your firm did)
-- **Slipstream server** receives both feeds over TCP and (in later milestones) decides whether each trade should have been accepted
+- **MD client** replays **quotes and market trades** (the consolidated feed)
+- **OE client** replays **firm trades** (what your desk executed)
+- **Slipstream server** maintains an L1 book + rolling VWAP, decides accept/reject, and prints an execution report
 
 This is **execution backtesting**, not a live trading bot.
 
@@ -16,112 +16,99 @@ This is **execution backtesting**, not a live trading bot.
 
 | Milestone | Description | Status |
 |-----------|-------------|--------|
-| **M1** | Codecs, frame parser, CSV replay clients | Mostly complete |
-| **M2** | Rolling VWAP, L1 book, full server logic | Not started |
-| **M3** | Decision engine, accept/reject NewOrder path | Stub only (`R` on all trades) |
-| **M4** | Performance metrics, transport swap | Not started |
+| **M1** | Codecs, frame parser, CSV replay clients | Complete |
+| **M2** | Rolling VWAP, L1 book, full server logic | Complete |
+| **M3** | Decision engine, accept/reject NewOrder path | Complete |
+| **M4** | Latency metrics, transport seam | Complete (TCP default) |
 
-### M1 deliverables implemented
+## Decision rules
 
-- GCMD/1 codecs: Quote, Trade, Heartbeat, SessionControl
-- GCOE/1 codecs: NewOrder, ExecReport
-- Streaming `FrameParser` (handles split TCP reads)
-- Windows Winsock TCP layer
-- `md_client` — quote replay from CSV with wall-clock timing
-- `oe_client` — trade replay + receive `NewOrder` responses
-- `slipstream` — MD + OE TCP listeners
-- `slipstream_tests` — codec, parser, and connection tests
+For each firm trade on the OE channel:
+
+1. **Warm-up** — reject until one full VWAP window has elapsed **and** at least 10 quotes received
+2. **Band trigger** — buy only if `best_ask ≤ VWAP × (1 − band)`; sell only if `best_bid ≥ VWAP × (1 + band)`
+3. **Max quantity** — single trade size ≤ `--max-quantity` (default 500)
+4. **Participation cap** — cumulative executed qty ≤ cap × market volume (default 15%)
+5. **HALT** — console `halt` rejects all trades until `open`
 
 ## Project layout
 
 ```
 include/
-  protocol.hpp          # Message structs + encode/decode API
-  frame_parser.hpp      # Streaming frame reassembly
-  tcp_frame_session.hpp # TCP send/recv with frame parser
-  csv_reader.hpp        # QandT.csv parsing
-  md_session.hpp        # MD server session handler
-  oe_session.hpp        # OE server session handler
-  md_replay.hpp         # MD client replay logic
-  oe_replay.hpp         # OE client replay logic
-  socket.hpp            # Winsock wrappers
-
-src/
-  slipstream_main.cpp   # Server entry point
-  md_client.cpp         # MD client entry point
-  oe_client.cpp         # OE client entry point
-  test_main.cpp         # Unit + integration tests
+  protocol.hpp            # Message structs + encode/decode API
+  slipstream_engine.hpp   # L1 book + VWAP + decision engine
+  rolling_vwap.hpp        # O(1) trailing window VWAP
+  server_control.hpp      # HALT/OPEN/CLOSE broadcast
+  feed_transport.hpp      # M4 transport interface (TCP default)
   ...
 
-QandT.csv               # Sample historical quotes + trades
+src/
+  slipstream_main.cpp     # Server entry point + execution report
+  md_client.cpp           # MD client entry point
+  oe_client.cpp           # OE client entry point
+  test_main.cpp           # Unit + integration tests
 ```
 
 ## Build (Windows)
 
-Requires a C++23 compiler (GCC 12+ or MSVC) and Winsock (`ws2_32`).
+Requires C++23 (GCC 12+ or MSVC) and Winsock (`ws2_32`).
 
-### Using g++ (MSYS2 / MinGW)
-
-```powershell
-$inc = "-Iinclude"
-$lib = @("src/protocol.cpp","src/frame_parser.cpp","src/tcp_frame_session.cpp","src/socket.cpp")
-
-# Server
-g++ -std=c++23 -Wall -Wextra -Wpedantic $inc src/slipstream_main.cpp src/md_session.cpp src/oe_session.cpp @lib -o slipstream.exe -lws2_32
-
-# Clients
-g++ -std=c++23 -Wall -Wextra -Wpedantic $inc src/md_client.cpp src/md_replay.cpp src/csv_reader.cpp @lib -o md_client.exe -lws2_32
-g++ -std=c++23 -Wall -Wextra -Wpedantic $inc src/oe_client.cpp src/oe_replay.cpp src/csv_reader.cpp @lib -o oe_client.exe -lws2_32
-
-# Tests
-g++ -std=c++23 -Wall -Wextra -Wpedantic $inc src/test_main.cpp src/md_session.cpp src/oe_session.cpp src/md_replay.cpp src/oe_replay.cpp src/csv_reader.cpp @lib -o slipstream_tests.exe -lws2_32
-```
-
-### Using CMake
+### CMake
 
 ```powershell
 cmake -B build
 cmake --build build
 ```
 
+Binaries land in `build/` (or `build/Debug/` with MSVC).
+
 ## Run
 
-Start the server first, then the clients in separate terminals.
+Start the server first, then clients in separate terminals.
 
 **Terminal 1 — server**
 
 ```powershell
-.\slipstream.exe --symbol SYNTH1 --md-port 14200 --oe-port 14300
+.\build\slipstream.exe --symbol SYNTH1 --md-port 14200 --oe-port 14300 `
+  --max-quantity 500 --participation-cap 0.15 --vwap-window-ms 30000 --band-bps 25.5
 ```
 
-**Terminal 2 — market data (quotes)**
+Console commands while running: `halt`, `open`, `close`, `quit`
+
+**Terminal 2 — market data (quotes + market trades)**
 
 ```powershell
-.\md_client.exe --csv QandT.csv --symbol SYNTH1 --port 14200 --max-quotes 10
+.\build\md_client.exe --csv QandT.csv --symbol SYNTH1 --port 14200 --max-events 50
 ```
 
-**Terminal 3 — order entry (trades)**
+**Terminal 3 — order entry (firm trades)**
 
 ```powershell
-.\oe_client.exe --csv QandT.csv --symbol SYNTH1 --port 14300 --max-trades 5
+.\build\oe_client.exe --csv QandT.csv --symbol SYNTH1 --port 14300 --max-trades 20
 ```
 
-Use `--max-quotes` / `--max-trades` for quick tests. Full CSV replay runs at **wall-clock speed** and can take hours.
+Use `--max-events` / `--max-trades` for quick tests. Full CSV replay runs at **wall-clock speed**.
+
+On shutdown the server prints an execution report:
+
+```
+=== SLIPSTREAM EXECUTION REPORT ===
+symbol SYNTH1
+market qty ...
+executed qty ...
+avg fill price ...
+session VWAP ...
+slippage vs VWAP ... bps (favorable/unfavorable)
+participation ...% (cap 15%)
+tick-to-order p50 ... us
+tick-to-order p99 ... us
+tick-to-order p99.9 ... us
+```
 
 ## Run tests
 
 ```powershell
-.\slipstream_tests.exe
-```
-
-Expected output includes:
-
-```
-Quote round-trip PASS
-Trade round-trip PASS
-...
-MD listener connection PASS
-OE listener connection PASS
+.\build\slipstream_tests.exe
 ```
 
 ## Wire protocol summary
@@ -141,18 +128,6 @@ Prices are fixed-point integers scaled by 10,000 (e.g. `101.25` → `1012500`).
 
 ## CSV format
 
-`QandT.csv` contains interleaved quote (`Q`) and trade (`T`) rows:
+`QandT.csv` contains interleaved quote (`Q`) and trade (`T`) rows. The MD client replays both; the OE client replays firm `T` rows for the chosen symbol.
 
-```
-Timestamp,Type,Symbol,BidPrice,BidQty,AskPrice,AskQty,Price,Qty,Aggressor
-09:30:00.215,Q,SYNTH1,101.23,175,101.25,150,,,
-09:30:00.190,T,SYNTH2,,,,,248.53,65,B
-```
-
-Comment lines starting with `#` are skipped by the clients.
-
-## Next steps
-
-- M2: Rolling VWAP window + L1 top-of-book on the server
-- M3: Decision engine (band trigger, participation cap, max quantity) driving real `A`/`R` NewOrder responses
-- M4: Latency instrumentation and optional transport abstraction
+Comment lines starting with `#` are skipped.

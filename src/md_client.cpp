@@ -10,8 +10,9 @@ namespace {
 void print_usage()
 {
   std::cout
-    << "Usage: md_client --csv <path> [--host <host>] [--port <port>] [--symbol <symbol>] [--max-quotes <n>]\n"
-    << "  Replays quote rows from the CSV over TCP using wall-clock-relative timing.\n";
+    << "Usage: md_client --csv <path> [--host <host>] [--port <port>] [--symbol <symbol>]"
+    << " [--max-events <n>] [--max-quotes <n>]\n"
+    << "  Replays quote and market trade rows from the CSV over TCP.\n";
 }
 
 std::optional<MdClientOptions> parse_args(int argc, char** argv)
@@ -45,9 +46,9 @@ std::optional<MdClientOptions> parse_args(int argc, char** argv)
       options.symbol_filter = argv[++i];
       continue;
     }
-    if (arg == "--max-quotes" && i + 1 < argc)
+    if ((arg == "--max-events" || arg == "--max-quotes") && i + 1 < argc)
     {
-      options.max_quotes = static_cast<std::size_t>(std::stoull(argv[++i]));
+      options.max_events = static_cast<std::size_t>(std::stoull(argv[++i]));
       continue;
     }
 
