@@ -16,21 +16,21 @@ struct Frame {
 };
 
 struct Quote {
-  char symbol[12],
-  std::uint64_t ts_ns,
-  std::uint32_t bid_qty,
-  std::int64_t bid_px,
-  std::uint32_t ask_qty,
-  std::int64_t ask_px
+  char symbol[12];
+  std::uint64_t ts_ns;
+  std::uint32_t bid_qty;
+  std::int64_t bid_px;
+  std::uint32_t ask_qty;
+  std::int64_t ask_px;
 };
 
 struct Trade {
-  char symbol[12],
-  std::uint64_t ts_ns,
-  std::uint32_t qty,
-  std::int64_t px,
-  char aggressor,
-  std::int64_t id
+  char symbol[12];
+  std::uint64_t ts_ns;
+  std::uint32_t qty;
+  std::int64_t px;
+  char aggressor;
+  std::int64_t id;
 };
 
 std::array<std::uint8_t,4> encode_header(const FrameHeader& header);
