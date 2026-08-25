@@ -41,4 +41,4 @@ std::optional<std::vector<std::uint8_t>> encode_frame(const Frame& frame);
 
 std::optional<Frame> decode_frame(const std::vector<std::uint8_t>& decodeme);
 
-
+std::vector<std::uint8_t> encode_quote(const Quote& quote);
